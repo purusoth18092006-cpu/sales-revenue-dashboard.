@@ -1,0 +1,61 @@
+Order_ID,Order_Date,Region,Country,Segment,Category,Sub_Category,Product_Name,Customer_Name,Sales_Channel,Quantity,Unit_Price,Discount,Revenue,Cost,Profit
+ORD-2024-001,2024-01-12,North America,United States,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Apex Logistics Corp,Direct,4,1850.00,0.05,7030.00,4620.00,2410.00
+ORD-2024-002,2024-01-24,Europe,Germany,Mid-Market,Software,Analytics Suite,PulseBI Pro License,RheinTech GmbH,Partner,12,420.00,0.10,4536.00,1440.00,3096.00
+ORD-2024-003,2024-02-08,Asia Pacific,Singapore,Consumer,Office Supplies,Ergonomics,AeroChair Mesh Pro,Lian Wei Holdings,Online,8,340.00,0.00,2720.00,1680.00,1040.00
+ORD-2024-004,2024-02-19,North America,Canada,Enterprise,Software,Security,ShieldVault Enterprise,Maple Leaf Financial,Direct,15,580.00,0.08,8004.00,2400.00,5604.00
+ORD-2024-005,2024-03-05,Europe,United Kingdom,Mid-Market,Technology,Networking,HyperLink Switch 48P,Thames Retail Group,Partner,6,920.00,0.05,5244.00,3360.00,1884.00
+ORD-2024-006,2024-03-22,Latin America,Brazil,Consumer,Furniture,Desks,FlexStand Motorized Desk,SulAmerica Comércio,Online,5,640.00,0.00,3200.00,2050.00,1150.00
+ORD-2024-007,2024-04-10,North America,United States,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Vertex Health Systems,Direct,6,1850.00,0.05,10545.00,6930.00,3615.00
+ORD-2024-008,2024-04-28,Asia Pacific,Japan,Enterprise,Software,Analytics Suite,PulseBI Pro License,Kuroda Electronics,Direct,20,420.00,0.10,7560.00,2400.00,5160.00
+ORD-2024-009,2024-05-14,Europe,France,Mid-Market,Furniture,Seating,ErgoLux Executive Chair,Maison Lumière SA,Partner,10,490.00,0.05,4655.00,2900.00,1755.00
+ORD-2024-010,2024-06-03,North America,United States,Consumer,Office Supplies,Accessories,DockPro Thunderbolt Hub,Beacon Media LLC,Online,18,195.00,0.00,3510.00,1710.00,1800.00
+ORD-2024-011,2024-06-21,Asia Pacific,Australia,Mid-Market,Technology,Displays,UltraView 34 Curved,Pacific Coast Energy,Online,9,780.00,0.05,6669.00,4500.00,2169.00
+ORD-2024-012,2024-07-11,Europe,Netherlands,Enterprise,Software,Security,ShieldVault Enterprise,Nordic Maritime BV,Direct,18,580.00,0.10,9396.00,2880.00,6516.00
+ORD-2024-013,2024-08-04,North America,United States,Mid-Market,Technology,Networking,HyperLink Switch 48P,Summit Retail Partners,Partner,7,920.00,0.00,6440.00,3920.00,2520.00
+ORD-2024-014,2024-08-25,Latin America,Mexico,Mid-Market,Office Supplies,Ergonomics,AeroChair Mesh Pro,Grupo Azteca Tech,Online,11,340.00,0.05,3553.00,2310.00,1243.00
+ORD-2024-015,2024-09-16,Europe,Germany,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,RheinTech GmbH,Direct,5,1850.00,0.05,8787.50,5775.00,3012.50
+ORD-2024-016,2024-10-09,North America,United States,Enterprise,Software,Analytics Suite,PulseBI Pro License,Apex Logistics Corp,Direct,25,420.00,0.10,9450.00,3000.00,6450.00
+ORD-2024-017,2024-10-29,Asia Pacific,India,Mid-Market,Software,Security,ShieldVault Enterprise,Deccan Cloud Labs,Partner,14,580.00,0.08,7470.40,2240.00,5230.40
+ORD-2024-018,2024-11-18,North America,United States,Consumer,Technology,Displays,UltraView 34 Curved,Beacon Media LLC,Online,12,780.00,0.05,8892.00,6000.00,2892.00
+ORD-2024-019,2024-12-06,Europe,United Kingdom,Enterprise,Software,Analytics Suite,PulseBI Pro License,Thames Retail Group,Direct,22,420.00,0.08,8500.80,2640.00,5860.80
+ORD-2024-020,2024-12-20,Asia Pacific,Singapore,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Lian Wei Holdings,Direct,7,1850.00,0.05,12302.50,8085.00,4217.50
+ORD-2025-001,2025-01-14,North America,United States,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Vertex Health Systems,Direct,8,1920.00,0.05,14592.00,9240.00,5352.00
+ORD-2025-002,2025-01-29,Europe,Germany,Mid-Market,Software,Analytics Suite,PulseBI Pro License,RheinTech GmbH,Partner,18,450.00,0.08,7452.00,2160.00,5292.00
+ORD-2025-003,2025-02-11,Asia Pacific,Japan,Enterprise,Software,Security,ShieldVault Enterprise,Kuroda Electronics,Direct,20,610.00,0.10,10980.00,3200.00,7780.00
+ORD-2025-004,2025-02-25,North America,Canada,Mid-Market,Furniture,Desks,FlexStand Motorized Desk,Maple Leaf Financial,Online,9,660.00,0.05,5643.00,3690.00,1953.00
+ORD-2025-005,2025-03-10,Europe,United Kingdom,Enterprise,Technology,Networking,HyperLink Switch 48P,Thames Retail Group,Direct,10,950.00,0.05,9025.00,5600.00,3425.00
+ORD-2025-006,2025-03-27,Asia Pacific,India,Mid-Market,Software,Analytics Suite,PulseBI Pro License,Deccan Cloud Labs,Partner,24,450.00,0.10,9720.00,2880.00,6840.00
+ORD-2025-007,2025-04-09,North America,United States,Consumer,Office Supplies,Accessories,DockPro Thunderbolt Hub,Summit Retail Partners,Online,28,210.00,0.00,5880.00,2660.00,3220.00
+ORD-2025-008,2025-04-23,Latin America,Brazil,Mid-Market,Technology,Displays,UltraView 34 Curved,SulAmerica Comércio,Partner,11,810.00,0.05,8464.50,5500.00,2964.50
+ORD-2025-009,2025-05-15,Europe,France,Enterprise,Software,Security,ShieldVault Enterprise,Maison Lumière SA,Direct,16,610.00,0.05,9272.00,2560.00,6712.00
+ORD-2025-010,2025-05-30,North America,United States,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Apex Logistics Corp,Direct,9,1920.00,0.05,16416.00,10395.00,6021.00
+ORD-2025-011,2025-06-18,Asia Pacific,Australia,Mid-Market,Furniture,Seating,ErgoLux Executive Chair,Pacific Coast Energy,Online,14,510.00,0.05,6783.00,4060.00,2723.00
+ORD-2025-012,2025-07-07,Europe,Netherlands,Enterprise,Software,Analytics Suite,PulseBI Pro License,Nordic Maritime BV,Direct,30,450.00,0.10,12150.00,3600.00,8550.00
+ORD-2025-013,2025-07-24,North America,United States,Mid-Market,Technology,Displays,UltraView 34 Curved,Beacon Media LLC,Online,15,810.00,0.05,11542.50,7500.00,4042.50
+ORD-2025-014,2025-08-12,Latin America,Mexico,Consumer,Office Supplies,Ergonomics,AeroChair Mesh Pro,Grupo Azteca Tech,Online,16,355.00,0.00,5680.00,3360.00,2320.00
+ORD-2025-015,2025-09-04,Europe,Germany,Enterprise,Technology,Networking,HyperLink Switch 48P,RheinTech GmbH,Direct,12,950.00,0.05,10830.00,6720.00,4110.00
+ORD-2025-016,2025-09-22,Asia Pacific,Singapore,Enterprise,Software,Security,ShieldVault Enterprise,Lian Wei Holdings,Direct,22,610.00,0.08,12346.40,3520.00,8826.40
+ORD-2025-017,2025-10-14,North America,United States,Enterprise,Software,Analytics Suite,PulseBI Pro License,Vertex Health Systems,Direct,35,450.00,0.10,14175.00,4200.00,9975.00
+ORD-2025-018,2025-11-03,Europe,United Kingdom,Mid-Market,Furniture,Desks,FlexStand Motorized Desk,Thames Retail Group,Partner,12,660.00,0.05,7524.00,4920.00,2604.00
+ORD-2025-019,2025-11-21,Asia Pacific,India,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Deccan Cloud Labs,Direct,8,1920.00,0.05,14592.00,9240.00,5352.00
+ORD-2025-020,2025-12-12,North America,United States,Enterprise,Technology,Displays,UltraView 34 Curved,Apex Logistics Corp,Direct,18,810.00,0.08,13413.60,9000.00,4413.60
+ORD-2026-001,2026-01-11,North America,United States,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Apex Logistics Corp,Direct,11,1980.00,0.05,20691.00,12705.00,7986.00
+ORD-2026-002,2026-01-26,Europe,Germany,Enterprise,Software,Security,ShieldVault Enterprise,RheinTech GmbH,Direct,28,640.00,0.10,16128.00,4480.00,11648.00
+ORD-2026-003,2026-02-09,Asia Pacific,Japan,Enterprise,Software,Analytics Suite,PulseBI Pro License,Kuroda Electronics,Direct,36,480.00,0.08,15897.60,4320.00,11577.60
+ORD-2026-004,2026-02-24,North America,Canada,Mid-Market,Technology,Networking,HyperLink Switch 48P,Maple Leaf Financial,Partner,11,980.00,0.05,10241.00,6160.00,4081.00
+ORD-2026-005,2026-03-14,Europe,United Kingdom,Mid-Market,Technology,Displays,UltraView 34 Curved,Thames Retail Group,Online,16,840.00,0.05,12768.00,8000.00,4768.00
+ORD-2026-006,2026-03-29,Asia Pacific,India,Enterprise,Software,Security,ShieldVault Enterprise,Deccan Cloud Labs,Direct,26,640.00,0.08,15308.80,4160.00,11148.80
+ORD-2026-007,2026-04-12,North America,United States,Consumer,Office Supplies,Accessories,DockPro Thunderbolt Hub,Beacon Media LLC,Online,34,220.00,0.00,7480.00,3230.00,4250.00
+ORD-2026-008,2026-04-28,Latin America,Brazil,Mid-Market,Furniture,Seating,ErgoLux Executive Chair,SulAmerica Comércio,Partner,15,530.00,0.05,7552.50,4350.00,3202.50
+ORD-2026-009,2026-05-16,Europe,Netherlands,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Nordic Maritime BV,Direct,9,1980.00,0.05,16929.00,10395.00,6534.00
+ORD-2026-010,2026-06-05,North America,United States,Enterprise,Software,Analytics Suite,PulseBI Pro License,Vertex Health Systems,Direct,42,480.00,0.10,18144.00,5040.00,13104.00
+ORD-2026-011,2026-06-24,Asia Pacific,Singapore,Mid-Market,Technology,Displays,UltraView 34 Curved,Lian Wei Holdings,Online,19,840.00,0.05,15162.00,9500.00,5662.00
+ORD-2026-012,2026-07-13,Europe,France,Mid-Market,Furniture,Desks,FlexStand Motorized Desk,Maison Lumière SA,Partner,14,680.00,0.05,9044.00,5740.00,3304.00
+ORD-2026-013,2026-08-03,North America,United States,Mid-Market,Technology,Networking,HyperLink Switch 48P,Summit Retail Partners,Partner,13,980.00,0.05,12103.00,7280.00,4823.00
+ORD-2026-014,2026-08-21,Asia Pacific,Australia,Consumer,Office Supplies,Ergonomics,AeroChair Mesh Pro,Pacific Coast Energy,Online,22,365.00,0.00,8030.00,4620.00,3410.00
+ORD-2026-015,2026-09-10,Europe,Germany,Enterprise,Software,Analytics Suite,PulseBI Pro License,RheinTech GmbH,Direct,38,480.00,0.10,16416.00,4560.00,11856.00
+ORD-2026-016,2026-09-28,North America,United States,Enterprise,Software,Security,ShieldVault Enterprise,Apex Logistics Corp,Direct,30,640.00,0.08,17664.00,4800.00,12864.00
+ORD-2026-017,2026-10-15,Latin America,Mexico,Mid-Market,Technology,Displays,UltraView 34 Curved,Grupo Azteca Tech,Online,14,840.00,0.05,11172.00,7000.00,4172.00
+ORD-2026-018,2026-11-04,Asia Pacific,India,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Deccan Cloud Labs,Direct,10,1980.00,0.05,18810.00,11550.00,7260.00
+ORD-2026-019,2026-11-19,Europe,United Kingdom,Enterprise,Software,Security,ShieldVault Enterprise,Thames Retail Group,Direct,25,640.00,0.05,15200.00,4000.00,11200.00
+ORD-2026-020,2026-12-01,North America,United States,Enterprise,Technology,Cloud Hardware,NovaEdge Server X1,Vertex Health Systems,Direct,12,1980.00,0.05,22572.00,13860.00,8712.00

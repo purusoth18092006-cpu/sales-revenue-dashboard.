@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales &amp; Revenue Analysis Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional CDN libraries for Excel (.xlsx/.xls) and SQLite (.db/.sqlite) import -->
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation / Command Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-4 4 3 5-7" />
+          </svg>
+        </div>
+        <div>
+          <h1>Sales &amp; Revenue Analysis</h1>
+          <p class="subtitle" id="datasetBadge">Loaded: Built-in Sample Dataset (60 orders)</p>
+        </div>
+      </div>
+
+      <!-- Bookmark-style View Switcher -->
+      <nav class="view-tabs" aria-label="Dashboard Views">
+        <button class="tab-btn active" data-view="overview">Executive Overview</button>
+        <button class="tab-btn" data-view="rankings">Products &amp; Customers</button>
+        <button class="tab-btn" data-view="explorer">Data Explorer</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="openImportBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Import Data
+        </button>
+        <button id="exportCsvBtn" class="btn btn-secondary" title="Export filtered rows to CSV">
+          Export CSV
+        </button>
+        <button id="resetSampleBtn" class="btn btn-ghost" title="Restore built-in sample dataset">
+          Reset Data
+        </button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Interactive Slicers Sidebar -->
+      <aside class="slicers-panel" aria-label="Interactive Slicers and Filters">
+        <div class="slicers-header">
+          <h2>Slicers &amp; Filters</h2>
+          <button id="clearFiltersBtn" class="link-btn">Clear All</button>
+        </div>
+
+        <div class="slicer-group">
+          <label class="slicer-label">Fiscal Year</label>
+          <div id="yearPills" class="pill-group"></div>
+        </div>
+
+        <div class="slicer-group">
+          <label class="slicer-label">Date Range</label>
+          <div class="date-inputs">
+            <input type="date" id="startDateInput" aria-label="Start Date" />
+            <span class="date-sep">to</span>
+            <input type="date" id="endDateInput" aria-label="End Date" />
+          </div>
+        </div>
+
+        <div class="slicer-group">
+          <label class="slicer-label" for="regionFilter">Region</label>
+          <select id="regionFilter">
+            <option value="ALL">All Regions</option>
+          </select>
+        </div>
+
+        <div class="slicer-group">
+          <label class="slicer-label" for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="ALL">All Categories</option>
+          </select>
+        </div>
+
+        <div class="slicer-group">
+          <label class="slicer-label" for="segmentFilter">Customer Segment</label>
+          <select id="segmentFilter">
+            <option value="ALL">All Segments</option>
+          </select>
+        </div>
+
+        <div class="slicer-group">
+          <label class="slicer-label" for="channelFilter">Sales Channel</label>
+          <select id="channelFilter">
+            <option value="ALL">All Channels</option>
+          </select>
+        </div>
+
+        <div class="slicer-group">
+          <div class="slicer-label-row">
+            <label class="slicer-label" for="topNRange">Top N Rank</label>
+            <span id="topNValue" class="badge-val">Top 6</span>
+          </div>
+          <input type="range" id="topNRange" min="3" max="12" value="6" />
+        </div>
+
+        <div class="slicer-tip">
+          <strong>Cross-Filtering Tip</strong>
+          <p>Click any region bar, category slice, or product bar in the charts to filter the entire dashboard.</p>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="dashboard-content">
+        <!-- Active Filter Chips -->
+        <div id="activeFiltersBar" class="active-filters hidden"></div>
+
+        <!-- KPI Summary Row -->
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Total Revenue</span>
+              <span id="kpiRevenueDelta" class="delta-pill neutral">--</span>
+            </div>
+            <div id="kpiRevenue" class="kpi-value">$0</div>
+            <div id="kpiRevenueSub" class="kpi-sub">Gross sales across selected slice</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Total Profit</span>
+              <span id="kpiMarginBadge" class="delta-pill positive">0% margin</span>
+            </div>
+            <div id="kpiProfit" class="kpi-value">$0</div>
+            <div id="kpiProfitSub" class="kpi-sub">Net profit after cost</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Orders &amp; Units</span>
+              <span id="kpiAovBadge" class="delta-pill neutral">AOV $0</span>
+            </div>
+            <div id="kpiOrders" class="kpi-value">0</div>
+            <div id="kpiUnitsSub" class="kpi-sub">0 total units sold</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-title">Top Performer</span>
+              <span class="delta-pill accent">#1 Rank</span>
+            </div>
+            <div id="kpiTopProduct" class="kpi-value kpi-value-sm">--</div>
+            <div id="kpiTopCustomerSub" class="kpi-sub">Top customer: --</div>
+          </article>
+        </section>
+
+        <!-- Auto-Generated Business Insights -->
+        <section class="insights-banner" aria-label="Automated Business Insights">
+          <div class="insights-icon">💡</div>
+          <div id="insightsList" class="insights-list"></div>
+        </section>
+
+        <!-- VIEW 1: Executive Overview -->
+        <section id="view-overview" class="view-section active">
+          <div class="chart-grid-2-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Revenue &amp; Profit Trend</h3>
+                  <p class="card-sub">Performance over time (hover points for details)</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Trend Granularity">
+                  <button class="seg-btn active" data-granularity="month">Monthly</button>
+                  <button class="seg-btn" data-granularity="quarter">Quarterly</button>
+                </div>
+              </div>
+              <div id="trendChart" class="chart-container tall"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Revenue by Category</h3>
+                  <p class="card-sub">Click a slice to cross-filter</p>
+                </div>
+              </div>
+              <div id="categoryDonutChart" class="chart-container tall"></div>
+            </article>
+          </div>
+
+          <div class="chart-grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Top-Performing Products</h3>
+                  <p class="card-sub">Ranked by total revenue &amp; profit margin</p>
+                </div>
+              </div>
+              <div id="topProductsChart" class="chart-container"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Regional Performance</h3>
+                  <p class="card-sub">Revenue vs. profit by region (click to filter)</p>
+                </div>
+              </div>
+              <div id="regionChart" class="chart-container"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Products & Customers (RANKX Style) -->
+        <section id="view-rankings" class="view-section">
+          <div class="chart-grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Top Customers Leaderboard</h3>
+                  <p class="card-sub">Ranked by revenue contribution</p>
+                </div>
+              </div>
+              <div id="topCustomersTable" class="leaderboard-wrap"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Channel &amp; Segment Mix</h3>
+                  <p class="card-sub">Revenue breakdown across go-to-market channels</p>
+                </div>
+              </div>
+              <div id="channelSegmentChart" class="chart-container"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Product Performance Matrix</h3>
+                <p class="card-sub">Full product ranking with units, revenue, cost, profit, and margin %</p>
+              </div>
+            </div>
+            <div id="productMatrixTable" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: Data Explorer -->
+        <section id="view-explorer" class="view-section">
+          <article class="card">
+            <div class="card-header explorer-header">
+              <div>
+                <h3>Transaction Data Explorer</h3>
+                <p id="explorerCount" class="card-sub">Showing 0 records</p>
+              </div>
+              <div class="explorer-controls">
+                <input type="search" id="tableSearchInput" placeholder="Search product, customer, order ID..." />
+              </div>
+            </div>
+            <div id="dataTableWrap" class="table-wrap"></div>
+            <div class="pagination-bar">
+              <button id="prevPageBtn" class="btn btn-secondary btn-sm">Previous</button>
+              <span id="pageInfo" class="page-info">Page 1 of 1</span>
+              <button id="nextPageBtn" class="btn btn-secondary btn-sm">Next</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip for SVG Charts -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="status"></div>
+
+  <!-- Data Import Modal -->
+  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="importModalTitle">Import Sales Data</h2>
+        <button id="closeImportModal" class="icon-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="dropZone" class="dropzone" tabindex="0">
+          <p class="dropzone-title">Drag &amp; drop a file here, or click to browse</p>
+          <p class="dropzone-sub">
+            Supports <strong>CSV</strong> (.csv), <strong>Excel</strong> (.xlsx, .xls), and <strong>Database</strong> (.sqlite, .db, .sql, .json)
+          </p>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls,.db,.sqlite,.sqlite3,.sql,.json" hidden />
+          <button type="button" id="browseFileBtn" class="btn btn-primary btn-sm">Choose File</button>
+        </div>
+
+        <div id="importStepConfig" class="import-config hidden">
+          <div class="config-row" id="sheetOrTableRow">
+            <label for="sourceSelect" id="sourceSelectLabel">Sheet / Table:</label>
+            <select id="sourceSelect"></select>
+          </div>
+
+          <h3>Column Mapping</h3>
+          <p class="card-sub">Verify how your columns map to dashboard metrics (auto-detected).</p>
+          <div id="mappingGrid" class="mapping-grid"></div>
+        </div>
+
+        <div id="importStatus" class="import-status hidden"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="cancelImportBtn" class="btn btn-secondary">Cancel</button>
+        <button id="confirmImportBtn" class="btn btn-primary" disabled>Load Into Dashboard</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
